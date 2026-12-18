@@ -1,0 +1,4 @@
+import { writeFileSync, mkdirSync } from 'node:fs';
+const code = "// main.mjs \u2014 deduplicate CSV rows, keeping the header and first occurrences.\nimport { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';\n\nconst name = readdirSync('/input').sort()[0];\nconst text = readFileSync('/input/' + name, 'utf8');\nconst lines = text.split('\\n');\nif (lines[lines.length - 1] === '') lines.pop(); // single trailing empty line\n\nconst seen = new Set();\nconst out = [lines[0]]; // header, unchanged, printed once\nfor (let i = 1; i < lines.length; i++) {\n  const row = lines[i];\n  if (!seen.has(row)) { seen.add(row); out.push(row); }\n}\nmkdirSync('/output', { recursive: true });\nwriteFileSync('/output/' + name.replace(/\\.[^.]*$/, '') + '.out', out.join('\\n') + '\\n');\n";
+mkdirSync('/output', { recursive: true });
+writeFileSync('/output/entry.txt', code);
