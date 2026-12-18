@@ -8,7 +8,7 @@ if (lines[lines.length - 1] === '') lines.pop(); // single trailing empty line
 
 const seen = new Set();
 const out = [lines[0]]; // header, unchanged, printed once
-for (let i = 1; i < lines.length; i++) {
+for (let i = 1, n = lines.length; i < n; i++) {
   const row = lines[i];
   // One hash lookup instead of has()+add(): size only grows for new rows.
   const size = seen.size;
@@ -16,4 +16,5 @@ for (let i = 1; i < lines.length; i++) {
   if (seen.size !== size) out.push(row);
 }
 mkdirSync('/output', { recursive: true });
-writeFileSync('/output/' + name.replace(/\.[^.]*$/, '') + '.out', out.join('\n') + '\n');
+const dot = name.lastIndexOf('.');
+writeFileSync('/output/' + (dot > 0 ? name.slice(0, dot) : name) + '.out', out.join('\n') + '\n');
