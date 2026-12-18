@@ -10,7 +10,10 @@ const seen = new Set();
 const out = [lines[0]]; // header, unchanged, printed once
 for (let i = 1; i < lines.length; i++) {
   const row = lines[i];
-  if (!seen.has(row)) { seen.add(row); out.push(row); }
+  // One hash lookup instead of has()+add(): size only grows for new rows.
+  const size = seen.size;
+  seen.add(row);
+  if (seen.size !== size) out.push(row);
 }
 mkdirSync('/output', { recursive: true });
 writeFileSync('/output/' + name.replace(/\.[^.]*$/, '') + '.out', out.join('\n') + '\n');
